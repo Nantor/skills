@@ -1,0 +1,13 @@
+{
+  "name": "eleventy-skill-smoke-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.15.0" },
+  "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve",
+    "test": "eleventy --output=_site-smoke && node verify.mjs"
+  },
+  "devDependencies": { "@11ty/eleventy": "3.2.0" }
+}

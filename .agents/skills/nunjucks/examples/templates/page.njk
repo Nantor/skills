@@ -1,0 +1,15 @@
+{% extends "layout.njk" %}
+{% from "components.njk" import badge %}
+{% block title %}{{ title }} – {{ super() }}{% endblock %}
+{% block content %}
+  <h1>{{ title }}</h1>
+  {% if items | length %}
+  <ul>
+    {% for item in items %}
+      {% include "card.njk" %}
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>No items.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,13 @@
+---
+layout: base.njk
+title: Published posts
+eleventyImport:
+  collections: [post]
+---
+<h1>{{ title }}</h1>
+<ul>
+  {% for post in collections.post | reverse %}
+  <li><a href="{{ post.page.url | url }}">{{ post.data.title }}</a>
+    <time datetime="{{ post.page.date | isoDay }}">{{ post.page.date | isoDay }}</time></li>
+  {% endfor %}
+</ul>

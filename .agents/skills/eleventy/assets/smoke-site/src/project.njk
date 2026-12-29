@@ -1,0 +1,17 @@
+---
+layout: base.njk
+title: Project detail
+pagination:
+  data: projects
+  size: 1
+  alias: project
+permalink: "/projects/{{ project.slug }}/"
+eleventyExcludeFromCollections: true
+---
+<h1>{{ project.title }}</h1>
+{% if pagination.href.next %}
+<a rel="next" href="{{ pagination.href.next | url }}">Next project</a>
+{% endif %}
+{% if pagination.href.previous %}
+<a rel="prev" href="{{ pagination.href.previous | url }}">Previous project</a>
+{% endif %}
