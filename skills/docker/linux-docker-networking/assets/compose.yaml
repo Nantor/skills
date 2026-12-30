@@ -1,0 +1,29 @@
+# Disposable demo: a host-local gateway proxies to an unpublished backend.
+# Use a verified local Docker context and an unused project name.
+services:
+  gateway:
+    image: nginx:alpine
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - type: bind
+        source: ./gateway.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - edge
+      - back
+  backend:
+    image: nginx:alpine
+    networks:
+      - back
+networks:
+  edge:
+    driver: bridge
+  back:
+    driver: bridge
+    internal: true

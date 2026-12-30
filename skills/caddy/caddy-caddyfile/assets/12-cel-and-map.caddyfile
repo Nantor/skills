@@ -1,0 +1,16 @@
+http://127.0.0.1:8080 {
+	bind 127.0.0.1
+
+	map {query.format} {view} {
+		compact compact
+		default normal
+	}
+	@list `method('GET') && (path('/catalog') || path('/catalog/featured'))`
+	handle @list {
+		header Cache-Control no-store
+		respond "Catalog view: {view}" 200
+	}
+	handle {
+		respond "Not found" 404
+	}
+}

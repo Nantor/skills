@@ -1,0 +1,6 @@
+(service-response) {
+	header X-Example-Service {args[0]}
+	respond "Service {args[0]}" 200
+}
+
+import sites/*.caddyfile

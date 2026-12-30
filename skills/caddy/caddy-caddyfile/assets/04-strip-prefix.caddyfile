@@ -1,0 +1,10 @@
+http://127.0.0.1:8080 {
+	bind 127.0.0.1
+	redir /app /app/{?query} 308
+	handle_path /app/* {
+		reverse_proxy 127.0.0.1:9000
+	}
+	handle {
+		respond "Not found" 404
+	}
+}

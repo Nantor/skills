@@ -1,0 +1,6 @@
+# Python bytecode and caches (e.g. from `python3 -m unittest` and script runs)
+__pycache__/
+*.py[cod]
+
+# Optional local snapshot fetched by skills/docker/docker-compose/scripts/fetch_reference.py
+skills/docker/docker-compose/references/upstream/

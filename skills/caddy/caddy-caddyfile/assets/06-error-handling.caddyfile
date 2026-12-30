@@ -1,0 +1,12 @@
+http://127.0.0.1:8080 {
+	bind 127.0.0.1
+	reverse_proxy 127.0.0.1:9000 {
+		@unavailable status 502 503 504
+		handle_response @unavailable {
+			respond "Upstream returned an unavailable status" 503
+		}
+	}
+	handle_errors 5xx {
+		respond "Caddy could not complete the request" 503
+	}
+}

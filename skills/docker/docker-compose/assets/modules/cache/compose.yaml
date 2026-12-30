@@ -1,0 +1,9 @@
+services:
+  cache:
+    image: redis:7.4-alpine
+    env_file: ./runtime.env
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 2s
+      retries: 5

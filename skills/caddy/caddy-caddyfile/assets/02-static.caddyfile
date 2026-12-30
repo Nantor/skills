@@ -1,0 +1,7 @@
+http://127.0.0.1:8080 {
+	bind 127.0.0.1
+	root * ./assets/site
+	header X-Content-Type-Options nosniff
+	encode zstd gzip
+	file_server
+}

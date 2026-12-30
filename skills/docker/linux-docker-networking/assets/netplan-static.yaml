@@ -1,0 +1,16 @@
+# Example only. Replace interface, address, prefix, gateway and DNS with approved values.
+# Merge into the actual source config; do not overwrite existing or generated files.
+# Check the renderer and preserve the required IPv6 and management settings.
+network:
+  version: 2
+  ethernets:
+    enp1s0:
+      dhcp4: false
+      addresses:
+        - 192.0.2.10/24
+      routes:
+        - to: default
+          via: 192.0.2.1
+      nameservers:
+        addresses:
+          - 192.0.2.53

@@ -1,0 +1,8 @@
+# Keep the project's nonpublic files outside this root. Adaptation example;
+# start PHP-FPM on the stated address and mount the same webroot for runtime tests.
+http://127.0.0.1:8080 {
+	bind 127.0.0.1
+	root * /srv/example/public
+	php_fastcgi 127.0.0.1:9000
+	file_server
+}

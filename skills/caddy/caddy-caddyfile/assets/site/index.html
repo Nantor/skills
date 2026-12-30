@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Caddyfile example</title>
+</head>
+<body>
+<h1>Caddyfile static and SPA fallback fixture</h1>
+<p>This is a minimal local test asset shared by the static-file and SPA
+fallback recipes. It contains no scripts, stylesheets, or external
+requests, so responses behave predictably in a disposable test
+environment.</p>
+<p>The page is long enough (over 512 bytes) to meet the <code>encode</code>
+directive's default minimum length, so a request that advertises an
+<code>Accept-Encoding</code> of gzip or zstd demonstrates compression
+with a matching <code>Content-Encoding</code> response header instead of
+passing the body through uncompressed.</p>
+</body>
+</html>
