@@ -40,7 +40,7 @@ app.example.com {
 
 ### Preserve a path before authentication, then rewrite
 
-Require an actual bcrypt hash generated locally by `caddy hash-password` (omit `--plaintext` to avoid sending secrets via process arguments), configured as `DOCS_PASSWORD_HASH`. Confirm the deployed release supports global placeholders for basic auth; otherwise use its documented injection mechanism in a protected config. Use TLS. A named matcher deliberately includes both the exact path and subtree. Literal `route` keeps the original path visible to auth, before stripping:
+Require an actual bcrypt hash from `caddy hash-password`. The user runs it in their own terminal at the interactive prompt (omit `--plaintext` so the password stays out of process arguments and shell history) and sets the result as `DOCS_PASSWORD_HASH` in the service environment. Do not ask for the password or the hash, and do not run the command with a password supplied in the conversation. Confirm the deployed release supports global placeholders for basic auth; otherwise use its documented injection mechanism in a protected config. Use TLS. A named matcher deliberately includes both the exact path and subtree. Literal `route` keeps the original path visible to auth, before stripping:
 
 ```caddyfile
 app.example.com {

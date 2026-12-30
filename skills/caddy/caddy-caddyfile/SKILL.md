@@ -37,7 +37,7 @@ Use the per-directive upstream links for unusual nested options. Current docs ca
 
 ### 4. Draft and review
 
-Use Caddyfile syntax, braces with conventional indentation, and safe example addresses in isolated samples. Put only one unkeyed global block at the top. Prefer built-ins and Caddy's automatic HTTPS for eligible public domains. Keep admin and diagnostic endpoints private, auth fail-closed, and upstream TLS verification enabled. Use only explicit trusted-proxy ranges. Never copy real passwords, hashes, tokens, keys, or sensitive adapted output into an answer. Keep upstream selection and file roots constrained by configuration, not arbitrary client input.
+Use Caddyfile syntax, braces with conventional indentation, and safe example addresses in isolated samples. Put only one unkeyed global block at the top. Prefer built-ins and Caddy's automatic HTTPS for eligible public domains. Keep admin and diagnostic endpoints private, auth fail-closed, and upstream TLS verification enabled. Use only explicit trusted-proxy ranges. Never copy real passwords, hashes, tokens, keys, or sensitive adapted output into an answer, and do not ask the user to paste them; reference secrets through environment placeholders or protected files. Keep upstream selection and file roots constrained by configuration, not arbitrary client input.
 
 ### 5. Check
 

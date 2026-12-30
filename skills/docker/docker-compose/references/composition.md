@@ -89,7 +89,7 @@ For a nonempty `VAR`, direct/default/required forms produce its value; alternati
 - Shell/process environment takes priority over env-file defaults.
 - Without a CLI `--env-file` override, a working-directory `.env` may participate; if that file redirects the project via `COMPOSE_FILE`, the project's `.env` can be loaded with lower priority. Project directory and working directory need not match.
 - CLI `--env-file` explicitly supplies lookup input. With multiple such flags, later files override earlier ones in current implementations; process environment can still win. A CLI env-file path is interpreted from the invocation context (typically the current working directory), unlike service `env_file` entries in the model. `COMPOSE_ENV_FILES` or env-file disabling controls can affect defaults on supporting versions.
-- `docker compose ... config --environment` can diagnose lookup input for interpolation; treat the output as sensitive. An env file's availability to interpolation does not itself put every variable into any container.
+- `docker compose ... config --environment` prints the lookup input for interpolation, values included. Do not run it where the output reaches the conversation or a log. To trace a variable, use `config --variables` where supported for the names and defaults the model references, then check whether each name is set in the shell or env file without printing its value. An env file's availability to interpolation does not itself put every variable into any container.
 
 ## Container environment: values available to the launched process
 

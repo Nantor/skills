@@ -55,6 +55,8 @@ docker --context "$CTX" volume ls
 
 Do not sum image sizes naively: layers can be shared. Separate image/build-cache use from volumes, writable layers, logging-driver files, and host filesystem issues. Inspect Buildx cache on the actual builder with `docker buildx du --builder "$BUILDER"` where supported. Prefer removal of reviewed, explicitly identified resources over broad prune. Check workload ownership, rollback image availability, and tested backups before removal; “unused by Docker” does not mean “unneeded.”
 
+Prune acts on the whole daemon. On a remote, shared or production daemon, do not run any prune or volume removal: hand the reviewed command to the operator who owns the daemon. On a verified local, non-shared development daemon, run one only after the user confirms the listed resources and that the data is disposable or backed up.
+
 | Prune family | Scope to verify before confirmation |
 | --- | --- |
 | `container prune` / `network prune` | Stopped containers / unused networks on the daemon; not just your current project. |

@@ -57,11 +57,11 @@ Prefer valid, copyable YAML or a focused patch and identify the target filename.
 
 ### 4. Check carefully
 
-Inspect untrusted files for remote includes, external helpers and paths outside the intended project before invoking any tool. If an appropriate CLI and trusted inputs are available, validate with `docker compose ... config -q` using the intended options. Never start/stop services, pull/build images, run providers, create resources, or remove volumes as an implicit validation step. If the CLI is unavailable, label the outcome “static review,” not “validated by Compose.”
+Inspect untrusted files for remote includes, external helpers and paths outside the intended project before invoking any tool. If an appropriate CLI and trusted inputs are available, validate with `docker compose ... config -q` using the intended options. Plain `config` and `config --environment` print resolved values; do not run them where the output reaches the conversation or a log. Never start/stop services, pull/build images, run providers, create resources, or remove volumes as an implicit validation step. If the CLI is unavailable, label the outcome “static review,” not “validated by Compose.”
 
 ### 5. Report what matters
 
-Give the answer or change, explain non-obvious behavior, and provide a non-destructive validation command or report what was actually checked. Distinguish unsupported, unverified, and known platform-dependent behavior. Redact credentials and values from `.env`, `config`, `config --environment`, and logs before sharing them.
+Give the answer or change, explain non-obvious behavior, and provide a non-destructive validation command or report what was actually checked. Distinguish unsupported, unverified, and known platform-dependent behavior. Keep credentials and resolved values from `.env`, rendered config output, and logs out of the answer; name the variable and where it is set instead of quoting its value.
 
 ## Guardrails
 

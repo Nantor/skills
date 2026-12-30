@@ -10,7 +10,7 @@ docker compose -f compose.yaml config -q
 docker compose -f compose.yaml -f compose.prod.yaml --profile ops config -q
 ```
 
-Use only the command matching your actual files/profiles. `config -q` is a quiet normalization/consistency check. To inspect the model without acting on it, relevant CLI options may include `config --services`, `--profiles`, `--images`, `--volumes`, `--format json`, `--no-interpolate`, and `--environment`. Verify options with the installed CLI. Limit outputs to what you actually need and redact env values, registry credentials, URLs, config contents and local paths where sensitive. Inspection with modes like `--no-interpolate` is not a substitute for a normal effective-model check.
+Use only the command matching your actual files/profiles. `config -q` is a quiet normalization/consistency check. To inspect the model without acting on it, relevant CLI options may include `config --services`, `--profiles`, `--images`, `--volumes`, `--variables`, and `--no-interpolate`. Verify options with the installed CLI. Plain `config`, `config --format json`, and `config --environment` print resolved values, including credentials supplied through the environment. Do not run them where the output reaches the conversation, a CI log, or a shared transcript; when the full rendered model is needed, the user runs it locally and shares only the redacted part in question. Limit outputs to what you actually need and redact env values, registry credentials, URLs, config contents and local paths where sensitive. Inspection with modes like `--no-interpolate` is not a substitute for a normal effective-model check.
 
 | Check level | Verifies | Does not verify |
 | --- | --- | --- |
