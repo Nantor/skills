@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const { loadRuntime } = require('./runtime.cjs');
-const { createEnv, sample } = require('../examples/render.cjs');
+const { createEnv, sample } = require('../assets/render.cjs');
 
 const EXPECTED = {
   filters: `abs batch capitalize center d default dictsort dump e escape first float

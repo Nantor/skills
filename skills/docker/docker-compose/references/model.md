@@ -1,6 +1,6 @@
 # Application model and top-level keys
 
-Use this chapter for the whole-project shape. The field tables in this bundle are original offline summaries; confirm implementation-sensitive behavior and exact accepted schema forms against the target. Paths use `*` for dynamic keys and `[]` for list items.
+Use this reference for the whole-project shape. The field tables in this bundle are original offline summaries; confirm implementation-sensitive behavior and exact accepted schema forms against the target. Paths use `*` for dynamic keys and `[]` for list items.
 
 ## Top-level fields
 
@@ -8,9 +8,9 @@ Use this chapter for the whole-project shape. The field tables in this bundle ar
 | --- | --- |
 | `version` | Obsolete informational version string in modern Compose. Does not select an old schema or disable new validation rules. Omit in new files. |
 | `name` | Optional project name. Used when no higher priority project-name override exists; Compose exposes the selected project name for interpolation as `COMPOSE_PROJECT_NAME`. |
-| `include` | List of separate Compose applications to incorporate. Each entry is a file path or a mapping. See [composition](05-composition.md). |
+| `include` | List of separate Compose applications to incorporate. Each entry is a file path or a mapping. See [composition](composition.md). |
 | `services` | Map of service names to service definitions. A service is a workload template, not necessarily a single container. |
-| `jobs` | Experimental in Docker Compose. Map of named run-to-completion workloads with triggers; service and job names share a namespace. See [Jobs](08-jobs.md). |
+| `jobs` | Experimental in Docker Compose. Map of named run-to-completion workloads with triggers; service and job names share a namespace. See [Jobs](jobs.md). |
 | `networks` | Map of logical networks, optional for the implicit `default` network. |
 | `volumes` | Map of named volumes. Does not declare host binds. |
 | `configs` | Named non-secret config sources. Services must opt in to consume them. |

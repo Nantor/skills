@@ -38,4 +38,4 @@ docker compose -f assets/modules/compose.yaml config --quiet
 docker compose -f assets/watch/compose.yaml config --quiet
 ```
 
-For experimental job syntax, see the example in [Jobs](../references/08-jobs.md).
+For experimental job syntax, see the example in [Jobs](../references/jobs.md).

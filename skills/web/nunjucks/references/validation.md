@@ -12,7 +12,7 @@ node "$SKILL/scripts/verify.cjs"
 node "$SKILL/scripts/verify.cjs" --inventory
 node "$SKILL/scripts/verify.cjs" --inventory --strict-inventory
 node "$SKILL/scripts/verify.cjs" --probe --expect-version=3.2.4
-node "$SKILL/examples/render.cjs"
+node "$SKILL/assets/render.cjs"
 ```
 
 Use `--expect-version=` with the specific release you intend to test (3.2.4 is an example); omit it to test whichever installed package is resolved.

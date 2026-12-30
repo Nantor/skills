@@ -19,12 +19,30 @@ metadata:
 
 Start with the content and the space available to it. Build the smallest set of layout rules that keeps the content readable, usable, and in a meaningful order as that space changes.
 
-## Before editing
+## Workflow
 
-1. Find the authored styles, stylesheet entry point, reset, tokens, layer order, and component boundaries. Inspect the rendered markup and any scoped or generated selectors. Keep the project's naming, build tools, and browser targets. Edit source files.
-2. Identify the constraint. What should align across siblings? What may wrap, grow, shrink, or scroll? Which element owns the available space? For visual work, identify the primary action, reading order, and existing type and spacing rhythm.
-3. For a bug, reproduce it at a failing size. Inspect computed values and the winning declarations before adding rules. Trace sizing through ancestors and use the browser's Grid or Flexbox overlay. Fix the first incorrect constraint. Without a browser, trace the cascade and the sizing chain through the source and the built CSS, and report the fix as visually unverified.
-4. Choose the relevant guide below. Adapt its examples to the project.
+### 1. Read the project's styles
+
+Find the authored styles, stylesheet entry point, reset, tokens, layer order, and component boundaries. Inspect the rendered markup and any scoped or generated selectors. Keep the project's naming, build tools, and browser targets. Edit source files.
+
+### 2. Identify the constraint
+
+What should align across siblings? What may wrap, grow, shrink, or scroll? Which element owns the available space? For visual work, identify the primary action, reading order, and existing type and spacing rhythm.
+
+### 3. Reproduce a bug before fixing it
+
+Start at a failing size. Inspect computed values and the winning declarations before adding rules. Trace sizing through ancestors and use the browser's Grid or Flexbox overlay. Fix the first incorrect constraint. Without a browser, trace the cascade and the sizing chain through the source and the built CSS, and report the fix as visually unverified.
+
+### 4. Choose the guide
+
+Read the guide that matches the task from the table below. Adapt its examples to the project.
+
+### 5. Verify the result
+
+- Run the project's relevant build, lint, and UI checks. When a browser is available, inspect the actual result at narrow (including 320 CSS px), intermediate, and wide widths. Resize through boundaries and test the component in its narrowest host.
+- Check 200% text enlargement, long translated labels, unbroken strings, empty content, missing media, and additional items. Check RTL when applicable. Keep horizontal scrolling local to content that needs it, such as wide data tables.
+- Tab through interactive content. Check focus visibility and clipping, touch access, contrast, theme changes, and reduced motion where relevant. Verify sticky elements leave focused content visible.
+- Report the change, browser support decisions that affect users, checks performed, and anything unverified. Distinguish a successful build from a visual check.
 
 ## Choose the reference
 
@@ -56,10 +74,3 @@ Start with the content and the space available to it. Build the smallest set of 
 | Badge or decorative overlay | Grid overlap or local positioning with an explicit containing block |
 
 Keep DOM order meaningful for reading and keyboard navigation. Prefer logical properties, content-driven block sizes, and CSS layout over JavaScript measurements. Preserve native controls and semantics. Avoid global resets, new dependencies, and broad redesigns for local fixes.
-
-## Verify the result
-
-- Run the project's relevant build, lint, and UI checks. When a browser is available, inspect the actual result at narrow (including 320 CSS px), intermediate, and wide widths. Resize through boundaries and test the component in its narrowest host.
-- Check 200% text enlargement, long translated labels, unbroken strings, empty content, missing media, and additional items. Check RTL when applicable. Keep horizontal scrolling local to content that needs it, such as wide data tables.
-- Tab through interactive content. Check focus visibility and clipping, touch access, contrast, theme changes, and reduced motion where relevant. Verify sticky elements leave focused content visible.
-- Report the change, browser support decisions that affect users, checks performed, and anything unverified. Distinguish a successful build from a visual check.

@@ -20,12 +20,23 @@ metadata:
 
 Eleventy is a static site generator, not a templating language. A project can use multiple template engines and produce HTML or other static files. Identify the engine, the source of the data, and the build phase before changing code.
 
-## Work in this order
+## Workflow
 
-1. **Identify the project.** Find the site package and working directory (not necessarily the monorepo root). Read `package.json`, the lockfile, the active Eleventy config, runtime pins, and the exact build script. Determine the resolved Eleventy and plugin versions, ESM vs CommonJS, input/output directories, active formats, and whether the Markdown/HTML engine differs from the defaults. An explicit `--config` wins; otherwise only the first discovered config is used. If dependencies are not installed, don't run an unpinned `npx` command just to detect a version.
-2. **Locate the right phase.** For missing data, trace the Data Cascade; for no output, check discovery, exclusions, pagination and permalinks; for invalid markup, inspect the original engine, layout and transforms; for a deploy-only failure, compare output files with public URLs and hosting rules. Read the relevant reference below, not the whole reference set.
-3. **Make the smallest source change.** Preserve the runtime, module system, engine, scripts, output directory, and published URLs unless the task calls for changing them. Use a normal function for callbacks that need `this.page` or `this.eleventy`. Use `addPreprocessor` for source/early inclusion and `addTransform` for final output. Distinguish bundled plugins from separately installed packages. Don't patch generated `_site` files as the fix.
-4. **Verify in the project.** In a trusted workspace, run the existing build and relevant tests; inspect generated paths and contents, not just the exit code. Use an isolated or new output directory if stale files could hide a problem. Where relevant, also check a non-root `pathPrefix`, pagination boundaries, draft exclusion, locale fallbacks, and a watch-mode edit. Report commands run, outputs checked, and anything not verified. Do not install, upgrade, publish, or deploy as a side effect of loading this skill.
+### 1. Identify the project
+
+Find the site package and working directory (not necessarily the monorepo root). Read `package.json`, the lockfile, the active Eleventy config, runtime pins, and the exact build script. Determine the resolved Eleventy and plugin versions, ESM vs CommonJS, input/output directories, active formats, and whether the Markdown/HTML engine differs from the defaults. An explicit `--config` wins; otherwise only the first discovered config is used. If dependencies are not installed, don't run an unpinned `npx` command just to detect a version.
+
+### 2. Locate the right phase
+
+For missing data, trace the Data Cascade; for no output, check discovery, exclusions, pagination and permalinks; for invalid markup, inspect the original engine, layout and transforms; for a deploy-only failure, compare output files with public URLs and hosting rules. Read the relevant reference below, not the whole reference set.
+
+### 3. Make the smallest source change
+
+Preserve the runtime, module system, engine, scripts, output directory, and published URLs unless the task calls for changing them. Use a normal function for callbacks that need `this.page` or `this.eleventy`. Use `addPreprocessor` for source/early inclusion and `addTransform` for final output. Distinguish bundled plugins from separately installed packages. Don't patch generated `_site` files as the fix.
+
+### 4. Verify in the project
+
+In a trusted workspace, run the existing build and relevant tests; inspect generated paths and contents, not just the exit code. Use an isolated or new output directory if stale files could hide a problem. Where relevant, also check a non-root `pathPrefix`, pagination boundaries, draft exclusion, locale fallbacks, and a watch-mode edit. Report commands run, outputs checked, and anything not verified. Do not install, upgrade, publish, or deploy as a side effect of loading this skill.
 
 ## Choose the reference
 
@@ -39,7 +50,7 @@ Eleventy is a static site generator, not a templating language. A project can us
 | Copy/compile/bundle assets, optimize images, fetch data, generate feeds, add WebC, navigation, or syntax highlighting | [Assets, plugins, and integrations](references/plugins-assets.md) |
 | Translate routing, generate non-HTML outputs, migrate engines/versions, ship a site, or diagnose common failures | [Recipes and migrations](references/recipes-migrations.md) |
 | Verify feature coverage or look up an unfamiliar API in upstream sources | [Feature index and versioned sources](references/feature-index.md) |
-| Need a small example project or installation/activation checks | [Smoke site](assets/smoke-site/README.md) · [Skill checks](references/evaluation.md) |
+| Need a small example project or installation/activation checks | [Smoke site](assets/smoke-site/README.md) · [Skill checks](tests/scenarios.md) |
 
 ## Rules that prevent common mistakes
 

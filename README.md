@@ -88,10 +88,11 @@ skills/
     ├── eleventy/
     │   ├── references/
     │   ├── assets/          # example projects (smoke site, ...)
+    │   ├── tests/
     │   └── SKILL.md
     └── nunjucks/
         ├── references/
-        ├── examples/
+        ├── assets/          # example renderer and templates
         ├── scripts/
         └── SKILL.md
 ```

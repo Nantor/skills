@@ -29,7 +29,9 @@ Help the user operate Docker with the smallest change that solves the task. Veri
 
 Ask only for details that cannot be safely inferred: the target environment/context, resource or Compose project, or desired outcome. In particular, do not guess which remote or production environment the user means.
 
-## 1. Identify the target
+## Workflow
+
+### 1. Identify the target
 
 1. Determine shell, working directory, OS/architecture where relevant, and whether the workload is a standalone container, a Compose service, or a Swarm service. Use the owning orchestrator to change its workload.
 2. For live commands, discover the CLI with `docker --version` and read the context selection with `docker context ls` / `docker context show`. Inspect the intended context endpoint locally (see [Engine and containers](references/engine.md)); check for overrides like `DOCKER_HOST`, `DOCKER_CONTEXT`, and a custom `DOCKER_CONFIG`. Do not assume `default` means the intended local daemon. Do not print endpoint details containing sensitive information into the conversation.
@@ -38,7 +40,7 @@ Ask only for details that cannot be safely inferred: the target environment/cont
 
 Optional: run [docker-preflight.py](scripts/docker-preflight.py) for a minimal JSON version probe. It requires an explicit context, ignores `DOCKER_HOST` and `DOCKER_CONTEXT` in its child processes, and never chooses a replacement target. Use it only after manually verifying the context that will be used under those conditions, especially for `default`. It is not a host-identity check.
 
-## 2. Gate execution by impact
+### 2. Gate execution by impact
 
 | Impact | What to do |
 | --- | --- |
@@ -48,7 +50,7 @@ Optional: run [docker-preflight.py](scripts/docker-preflight.py) for a minimal J
 
 Treat `exec`, `run`, builds, image imports and third-party plugins as code execution or state changes, not inspection. A diagnostic `exec` still starts a process: use an exact, known command only when authorized and less invasive probes are insufficient. Treat copying/exporting data as an explicit file write or disclosure. Never silently use `sudo`, grant socket access, loosen TLS/firewall settings, add privileges, install a helper, or switch contexts to make an error go away. Do not default to force flags, automatic prune, `--privileged`, broad host mounts, Docker socket mounts, or externally reachable published ports.
 
-## 3. Inspect, then apply the smallest verified change
+### 3. Inspect, then apply the smallest verified change
 
 - **Container failure:** Check state, exit code, OOM flag and any health status, then fetch a small log window. An exit code suggests a direction, not a root cause. Do not remove the container before collecting the required evidence.
 - **Networking or storage:** Verify service listen address, mapping and client vantage point; for data, verify mount type, source, path scope and persistence. Do not recreate stateful resources without understanding what data lives in the writable layer or volume.
@@ -58,7 +60,7 @@ Treat `exec`, `run`, builds, image imports and third-party plugins as code execu
 
 Use typed commands (`container inspect`, `image inspect`) and explicit arguments. Prefer argument arrays over shell interpolation. In examples, initialize and quote variables with concrete non-secret values; validate nonempty values and reject option-like identifiers. Use the user's shell, not Bash syntax in PowerShell. For automation, prefer explicit IDs/filters and machine-readable fields supported by the installed command; avoid unchecked substitutions or piping an entire inventory to `rm`. Streaming commands need explicit bounds or a deliberate interactive session. If a mutating command times out or fails partway, re-inspect before retrying.
 
-## 4. Verify and report
+### 4. Verify and report
 
 - Verify using the same context/project, ideally by exact resource name or ID. Check status and, where appropriate, bounded logs, image digest, health/readiness, or an authorized smoke test from the right host or network. A running container is not proof that the app is ready.
 - Report **target**, **observations**, **actions run or proposed**, **verification result**, and **what remains**. Separate evidence from hypotheses and say if nothing changed. Include recovery guidance when a change is disruptive; note when recovery cannot restore deleted data or undo an app migration. For command-only answers, give shell-specific commands and the expected result or stop condition.

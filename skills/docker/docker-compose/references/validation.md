@@ -19,7 +19,7 @@ Use only the command matching your actual files/profiles. `config -q` is a quiet
 | Target `docker compose config -q` | The target CLI can parse, interpolate, assemble and check this input model | Image presence, credentials, architecture, network/volume existence, host permissions, actual app startup or full deployment behavior |
 | Target integration test (separate, authorized) | The environment can actually apply the model and the workloads behave as expected | Portability to other implementations or environments |
 
-JSON Schema tools normally see YAML converted to JSON-shaped data. Raw `!reset` / `!override` operands, `${VAR}` occupying numeric fields, and partial overlay files are examples where one-file raw schema validation can mislead. Use Compose to interpret the project when possible. The optional [schema field listing](07-sources.md) aids lookup, not YAML instance validation.
+JSON Schema tools normally see YAML converted to JSON-shaped data. Raw `!reset` / `!override` operands, `${VAR}` occupying numeric fields, and partial overlay files are examples where one-file raw schema validation can mislead. Use Compose to interpret the project when possible. The optional [schema field listing](sources.md) aids lookup, not YAML instance validation.
 
 ## Common failures
 

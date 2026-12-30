@@ -83,7 +83,7 @@ Relative builds and binds have different path rules from remote Docker daemon pa
 
 ## Consuming configs and secrets
 
-Declarations under top-level `configs` or `secrets` do not grant access. Grant only the named resources each service requires. See [top-level definitions](04-resources.md) for source options.
+Declarations under top-level `configs` or `secrets` do not grant access. Grant only the named resources each service requires. See [top-level definitions](resources.md) for source options.
 
 | Field path | Shape and meaning |
 | --- | --- |

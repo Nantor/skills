@@ -13,4 +13,4 @@ The checks expect a homepage with dated posts in descending order, inherited dir
 
 To check preview mode separately, run `npm run dev`. `src/posts/draft.md` is intentionally built into the normal `_site` output for local preview only; don't publish it. Verify changes to a post trigger a rebuild. `npm test` builds into `_site-smoke`; the prefix example writes `_site-prefix`. Use a new scratch copy or previously unused output directory if a previous artifact could affect an assertion. `node verify.mjs path/to/new-output /` points the checker at an alternate full-build output. No command here automatically deletes existing files.
 
-Use the [evaluation prompts](../../references/evaluation.md) to evaluate the agent separately from this runtime check.
+Use the [evaluation prompts](../../tests/scenarios.md) to evaluate the agent separately from this runtime check.

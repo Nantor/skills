@@ -25,15 +25,29 @@ Use this skill for Nunjucks, not as a reference for Jinja2, Twig, Liquid, or EJS
 | Filter, test, or global lookup | [Stock built-ins](references/built-ins.md) |
 | JavaScript API, config, loaders, extensions, async, browser and precompile | [JavaScript integration](references/javascript.md) |
 | Exact output, tricky behavior, runtime inventory, or unexplained failures | [Validation recipes](references/validation.md) |
-| A complete layout + macro + partial example | [Example renderer](examples/render.cjs) and [example templates](examples/templates/page.njk) |
+| A complete layout + macro + partial example | [Example renderer](assets/render.cjs) and [example templates](assets/templates/page.njk) |
 
 ## Workflow
 
-1. **Identify the engine.** Check the project manifest and lockfile, file extensions, and render entry point. Find the actual environment or host (for example Eleventy or Express), loader roots, escaping options, and registrations. Do not infer engine or features from `.njk` or Jinja-like syntax alone.
-2. **Choose stock or custom.** Prefer stock syntax when maintainable. Before suggesting a name not in the catalogue, look for a project registration or inspect the installed runtime. If proposing an extension, label it custom and show both registration and use. Preserve the project's module syntax and conventions.
-3. **Keep logic and trust boundaries clear.** Pass normalized view data rather than encoding substantial business logic in templates. Keep HTML autoescaping on for HTML output; do not mark user input `safe`. Do not compile or render user-controlled template source or allow arbitrary template or loader names from input. Autoescaping is not a sandbox and does not validate URL schemes or encode JavaScript or CSS.
-4. **Match execution mode.** Render through the actual host. If work is asynchronous, use error-first callbacks or a wrapper, register async filters before compile/precompile, and test loops and includes explicitly. Do not promise async macros work.
-5. **Verify.** Exercise a normal case, an empty or missing case, and a case with escaping-sensitive input. Compare exact bytes when whitespace matters. Prefer existing project tests; run the supplied probe with the project's installed package when useful. If rendering was not run, say what was checked and what still needs runtime verification.
+### 1. Identify the engine
+
+Check the project manifest and lockfile, file extensions, and render entry point. Find the actual environment or host (for example Eleventy or Express), loader roots, escaping options, and registrations. Do not infer engine or features from `.njk` or Jinja-like syntax alone.
+
+### 2. Choose stock or custom
+
+Prefer stock syntax when maintainable. Before suggesting a name not in the catalogue, look for a project registration or inspect the installed runtime. If proposing an extension, label it custom and show both registration and use. Preserve the project's module syntax and conventions.
+
+### 3. Keep logic and trust boundaries clear
+
+Pass normalized view data rather than encoding substantial business logic in templates. Keep HTML autoescaping on for HTML output; do not mark user input `safe`. Do not compile or render user-controlled template source or allow arbitrary template or loader names from input. Autoescaping is not a sandbox and does not validate URL schemes or encode JavaScript or CSS.
+
+### 4. Match execution mode
+
+Render through the actual host. If work is asynchronous, use error-first callbacks or a wrapper, register async filters before compile/precompile, and test loops and includes explicitly. Do not promise async macros work.
+
+### 5. Verify
+
+Exercise a normal case, an empty or missing case, and a case with escaping-sensitive input. Compare exact bytes when whitespace matters. Prefer existing project tests; run the supplied probe with the project's installed package when useful. If rendering was not run, say what was checked and what still needs runtime verification.
 
 ## Common high-value patterns
 

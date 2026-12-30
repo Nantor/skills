@@ -1,13 +1,13 @@
 # Service fields: images, processes, dependencies and runtime controls
 
-Paths begin with `services.*`, where `*` is the service name. [I/O and integrations](02-service-io.md) covers service networking, mounts, configs/secrets, hooks, providers and AI models; [build/deploy/develop](03-build-deploy-develop.md) covers those three service subsections. Short syntax is not necessarily equivalent to an empty long-form mapping. Check the target CLI for platform and version restrictions.
+Paths begin with `services.*`, where `*` is the service name. [I/O and integrations](service-io.md) covers service networking, mounts, configs/secrets, hooks, providers and AI models; [build/deploy/develop](build-deploy-develop.md) covers those three service subsections. Short syntax is not necessarily equivalent to an empty long-form mapping. Check the target CLI for platform and version restrictions.
 
 ## Images, processes and identity
 
 | Field path | Shape and meaning |
 | --- | --- |
 | `services.*.image` | OCI/Docker image reference, e.g. `redis:7-alpine` or `registry.example.com/team/app@sha256:…`. A digest is immutable; a tag can move. An image may be built rather than named explicitly. |
-| `services.*.build` | Build context string or mapping. See chapter 03. |
+| `services.*.build` | Build context string or mapping. See [build/deploy/develop](build-deploy-develop.md). |
 | `services.*.pull_policy` | Common values: `always`, `never`, `missing` (also `if_not_present`), `build`; refresh policies include `daily`, `weekly`, and `every_<duration>` on supporting Compose versions. `missing` can still refresh the `latest` tag. When `image` and `build` coexist, the policy governs pull/build choice. |
 | `services.*.platform` | Target OS/architecture[/variant], e.g. `linux/arm64/v8`. Influences image selection and builds. Does not provide emulation by itself. |
 | `services.*.command` | String or argument list overriding the image CMD. Null uses the image default; `[]` or `''` clears it. Do not assume Compose adds a shell for a string: request the intended shell explicitly if you need operators or variable expansion. |
@@ -57,7 +57,7 @@ services:
 | `services.*.healthcheck.start_interval` | Probe interval during initialization; check Compose and Engine availability. |
 | `services.*.healthcheck.disable` | Set true to disable an inherited image health check; `extends` has an additional restriction when inheriting this mapping. |
 | `services.*.profiles` | List of activation profiles. Services without profiles are normally active. `--profile` or `COMPOSE_PROFILES` activates named profiles. Explicitly targeting a profiled service activates it and its dependencies for that operation, not every service sharing its profile. Ensure referenced profiled dependencies can also be activated. |
-| `services.*.extends` | Inherit from a service in the same or another file. See chapter 05; does not import referenced services or resources. |
+| `services.*.extends` | Inherit from a service in the same or another file. See [composition](composition.md); does not import referenced services or resources. |
 | `services.*.extends.file` | Optional file holding the service definition; omitted means the current file. Relative paths follow the base Compose file for an extend/patch flow. |
 | `services.*.extends.service` | Name of the referenced service. |
 
@@ -79,7 +79,7 @@ Other namespace or service references, such as `network_mode: service:…`, can 
 | `services.*.logging.driver` | Logging driver, e.g. `local` or `json-file`. |
 | `services.*.logging.options` | Driver option mapping. Use strings where options are string-valued, e.g. `max-size: "10m"`. |
 
-See [composition and environment](05-composition.md) for the two different precedence rules and `.env` syntax.
+See [composition and environment](composition.md) for the two different precedence rules and `.env` syntax.
 
 ## CPU, memory, I/O and process limits
 
