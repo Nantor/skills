@@ -5,7 +5,7 @@
 **How to use:** Start with the offline guides for the common form, examples and cross-field rules. Open the matching official page for full prose and edge cases; inspect the [pinned JSON Schema](https://github.com/compose-spec/compose-spec/blob/2109aa20513b6aa60c40c994b7b1496911734187/schema/compose-spec.json) for exact structural alternatives and restrictions. Use [release notes](https://docs.docker.com/compose/releases/release-notes/) and the target CLI/backend for feature availability. Do not treat schema-only fields or values as supported by every implementation. `spec.md` alone does not cover the separately maintained build, deploy, develop and top-level models chapters.
 
 | Topic | Docker implementation | Pinned upstream chapter |
-|---|---|---|
+| --- | --- | --- |
 | Reference index | [Docker Docs](https://docs.docker.com/reference/compose-file/) | [00-overview.md](https://github.com/compose-spec/compose-spec/blob/2109aa20513b6aa60c40c994b7b1496911734187/00-overview.md) |
 | Status and optional support | — | [01-status.md](https://github.com/compose-spec/compose-spec/blob/2109aa20513b6aa60c40c994b7b1496911734187/01-status.md) |
 | Application model | [Docker Docs](https://docs.docker.com/compose/intro/compose-application-model/) | [02-model.md](https://github.com/compose-spec/compose-spec/blob/2109aa20513b6aa60c40c994b7b1496911734187/02-model.md) |
@@ -38,7 +38,7 @@
 
 The ZIP contains original field guides, not verbatim upstream docs. To add the upstream chapters and schema after extraction, run this **once yourself** from the skill directory (Python 3.9+ and HTTPS access to GitHub):
 
-```shell
+```bash
 python3 scripts/fetch_reference.py
 ```
 
@@ -46,7 +46,7 @@ This copies the pinned Markdown chapters, image assets used by the spec, JSON Sc
 
 Then list fields from the local schema without network access:
 
-```shell
+```bash
 python3 scripts/schema_fields.py --prefix 'services.*.deploy'
 python3 scripts/schema_fields.py --prefix 'jobs.*.triggers'
 ```
@@ -58,7 +58,7 @@ The listing follows local references, alternatives, named fields, dynamic maps (
 These are **feature-specific minimums**, not a general file or Engine version. Verify release-specific regressions, Docker Engine/API, platform, and builder separately. Refer to the pages above and [release notes](https://docs.docker.com/compose/releases/release-notes/).
 
 | Compose CLI | Feature |
-|---|---|
+| --- | --- |
 | 2.17.0 | `build.additional_contexts`, `depends_on.<service>.restart` |
 | 2.20.0 | `include`, `depends_on.<service>.required`, `attach` |
 | 2.20.2 | `healthcheck.start_interval` |

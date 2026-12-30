@@ -24,7 +24,7 @@ Effective date: explicit `date`, otherwise the first `YYYY-MM-DD` in the input p
 
 ### Example: detail page per global data record (Nunjucks)
 
-```nunjucks
+```njk
 ---
 pagination:
   data: projects
@@ -53,4 +53,4 @@ eleventyExcludeFromCollections: true
 
 `permalinkBypassOutputDir` writes outside the output directory and should not be used for routine routing. Treat remote slugs as untrusted; restrict characters, reject duplicates, and keep outputs inside the publish directory. When changing public URLs, plan redirects and compare old/new output manifests before deploying.
 
-Official sources: [collections](https://www.11ty.dev/docs/collections/), [collection API](https://www.11ty.dev/docs/collections-api/), [dates](https://www.11ty.dev/docs/dates/), [pagination](https://www.11ty.dev/docs/pagination/), [pages from data](https://www.11ty.dev/docs/pages-from-data/), [permalinks](https://www.11ty.dev/docs/permalinks/), [`url` filter](https://www.11ty.dev/docs/filters/url/), [input path to URL](https://www.11ty.dev/docs/plugins/inputpath-to-url/).
+Sources: [collections](https://www.11ty.dev/docs/collections/), [collection API](https://www.11ty.dev/docs/collections-api/), [dates](https://www.11ty.dev/docs/dates/), [pagination](https://www.11ty.dev/docs/pagination/), [pages from data](https://www.11ty.dev/docs/pages-from-data/), [permalinks](https://www.11ty.dev/docs/permalinks/), [`url` filter](https://www.11ty.dev/docs/filters/url/), [input path to URL](https://www.11ty.dev/docs/plugins/inputpath-to-url/).

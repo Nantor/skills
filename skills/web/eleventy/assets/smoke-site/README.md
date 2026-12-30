@@ -2,7 +2,7 @@
 
 This is an optional fixture, not a project installer. Copy this **entire `smoke-site/` directory** to a new scratch location. Open a terminal there, use Node 22.15+ (or a newer supported LTS), and review the config and scripts. Your first npm install needs access to your approved package registry. The build itself uses local fixture data. Core is pinned; the sample doesn't bundle an npm lockfile or dependencies.
 
-```sh
+```bash
 npm install
 npm test
 npm run build -- --output=_site-prefix --pathprefix=/preview/

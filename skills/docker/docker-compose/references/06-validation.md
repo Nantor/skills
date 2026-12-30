@@ -4,7 +4,7 @@
 
 Work from a trusted set of files, confirm the active Docker context, and use the intended working directory, shell variables, project name, overlays, profiles and env options. Compose validation can still read local files and may need to resolve includes; inspect untrusted inputs first. These commands are not deployment steps:
 
-```sh
+```bash
 docker compose version
 docker compose -f compose.yaml config -q
 docker compose -f compose.yaml -f compose.prod.yaml --profile ops config -q
@@ -13,7 +13,7 @@ docker compose -f compose.yaml -f compose.prod.yaml --profile ops config -q
 Use only the command matching your actual files/profiles. `config -q` is a quiet normalization/consistency check. To inspect the model without acting on it, relevant CLI options may include `config --services`, `--profiles`, `--images`, `--volumes`, `--format json`, `--no-interpolate`, and `--environment`. Verify options with the installed CLI. Limit outputs to what you actually need and redact env values, registry credentials, URLs, config contents and local paths where sensitive. Inspection with modes like `--no-interpolate` is not a substitute for a normal effective-model check.
 
 | Check level | Verifies | Does not verify |
-|---|---|---|
+| --- | --- | --- |
 | Strict YAML parse | Document syntax and, with a duplicate-rejecting loader, duplicate keys | Compose fields, merge rules, or runtime compatibility |
 | Pinned Compose JSON Schema | Structural shapes and named fields as modeled by that revision | CLI/backend support, target reference resolution, or the documentation's semantics |
 | Target `docker compose config -q` | The target CLI can parse, interpolate, assemble and check this input model | Image presence, credentials, architecture, network/volume existence, host permissions, actual app startup or full deployment behavior |
@@ -24,7 +24,7 @@ JSON Schema tools normally see YAML converted to JSON-shaped data. Raw `!reset` 
 ## Common failures
 
 | Symptom | First checks and likely fix |
-|---|---|
+| --- | --- |
 | `Additional property … is not allowed` / unknown field | Check nesting (service vs top level), spelling and target CLI version. Omit `version:` on modern Compose; changing it does not enable unsupported keys. |
 | Undefined volume, network, secret, config, or service | Inspect complete `-f` and include order, profile activation and logical names. `extends` does not import dependencies; `external` still needs a declaration and a real resource. |
 | Unexpected port or duplicate binding | Compare unique port identities from all overlays. Use an explicit `!override` (where supported) to replace the list; ensure no host port conflict. |

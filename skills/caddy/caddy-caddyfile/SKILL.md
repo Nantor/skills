@@ -1,15 +1,16 @@
 ---
 name: caddy-caddyfile
 description: >-
-  Author, explain, audit, migrate, validate, and troubleshoot Caddy v2 HTTP Caddyfiles.
-  Use for site addresses and listeners, global options, imports and placeholders,
-  matchers and handler order, static sites and SPAs, reverse proxies and upstreams,
-  PHP/FastCGI, authentication, TLS/ACME/mTLS, headers, logs, metrics, custom modules,
-  or conversion from other web-server configs.
+  Author, explain, audit, migrate, validate, and troubleshoot Caddy v2 HTTP
+  Caddyfiles. Use for site addresses and listeners, global options, imports and
+  placeholders, matchers and handler order, static sites and SPAs, reverse
+  proxies and upstreams, PHP/FastCGI, authentication, TLS/ACME/mTLS, headers,
+  logs, metrics, custom modules, or conversion from other web-server configs.
 compatibility: >-
-  Reference and examples can be read offline. Execution checks require the target
-  Caddy v2 binary and its installed modules. Exact new or third-party syntax may
-  require access to upstream documentation or source for the installed version.
+  Reference and examples can be read offline. Execution checks require the
+  target Caddy v2 binary and its installed modules. Exact new or third-party
+  syntax may require access to upstream documentation or source for the
+  installed version.
 metadata:
   version: "1.0.0"
   caddy-reference: "v2.11.9"
@@ -29,9 +30,9 @@ Act as a Caddy v2 configuration engineer. Deliver the smallest configuration or 
 5. **Check.** Inspect formatting, adapt without starting, then provision-validate in a suitable isolated or target-matched environment if authorized. Review warnings and the resulting listeners, route order, group names, TLS policy, and module IDs. Validate only trusted files and builds; imports may read files and module provisioning can use real resources. Do not deploy, reload, alter trust stores, or install plugins unless the user authorizes that separate action. If Caddy or a prerequisite is missing, report the check as not run and provide the command that remains.
 6. **Deliver.** Give the config or minimal diff, key assumptions and required modules/variables/files, the resulting behavior, and verification status. For reviews, lead with the concrete risk, affected lines/scope, fix, and an expected behavior check. For changes, suggest scoped checks for the positive case, fallback or denied case, and one likely regression. Distinguish formatting, adaptation, provisioning, and runtime testing; do not call a config tested just because it looks plausible or adapts.
 
-## Load only the references you need
+## Choose the reference
 
-| Need | Read |
+| Task | Read |
 | --- | --- |
 | File grammar, addresses, network syntax, imports, expansions, named routes | [Syntax and composition](references/syntax.md) |
 | Request and response matchers, CEL, directive sorting, routing and errors | [Matching and routing](references/matching-and-routing.md) |
@@ -47,7 +48,7 @@ Act as a Caddy v2 configuration engineer. Deliver the smallest configuration or 
 
 In the intended configuration directory, for trusted files only:
 
-```sh
+```bash
 caddy version
 caddy list-modules --packages --versions
 caddy fmt --diff Caddyfile
@@ -64,4 +65,4 @@ caddy validate --adapter caddyfile --config Caddyfile
 - **Order:** except inside `route`, written order is not generally handler order. A rewrite may change what subsequent matchers see. Upstream HTTP error statuses are not automatically caught by `handle_errors`.
 - **Build:** distinguish stock syntax, release-dependent features, experimental features, and external modules. Validate against the actual binary, not a different distribution.
 
-Primary sources: [Caddyfile concepts](https://caddyserver.com/docs/caddyfile/concepts), [directives and order](https://caddyserver.com/docs/caddyfile/directives), [global options](https://caddyserver.com/docs/caddyfile/options), [request matchers](https://caddyserver.com/docs/caddyfile/matchers), [Caddy releases](https://github.com/caddyserver/caddy/releases).
+Sources: [Caddyfile concepts](https://caddyserver.com/docs/caddyfile/concepts), [directives and order](https://caddyserver.com/docs/caddyfile/directives), [global options](https://caddyserver.com/docs/caddyfile/options), [request matchers](https://caddyserver.com/docs/caddyfile/matchers), [Caddy releases](https://github.com/caddyserver/caddy/releases).

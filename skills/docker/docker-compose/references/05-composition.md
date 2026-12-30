@@ -3,7 +3,7 @@
 ## Choosing how to assemble an application
 
 | Mechanism | Use it for | Relative-path baseline and collision behavior |
-|---|---|---|
+| --- | --- | --- |
 | Multiple `-f` files | Environment-specific changes to one model | The first/base file's project directory is the usual baseline, including for paths written in overrides; `--project-directory` can change the baseline. Later files merge or replace according to field rules. |
 | `include` | Compose independent applications and use their resources | Each include has its own project-directory context by default. Do not rely on includes to merge duplicate resource names. |
 | `extends` | Inherit one service definition | Base-file path rules apply. Only the service definition is reused, not its dependency/resource graph. |
@@ -14,7 +14,7 @@
 
 Run the CLI with the same order in validation, CI and deployment:
 
-```sh
+```bash
 docker compose -f compose.yaml -f compose.prod.yaml config -q
 ```
 
@@ -31,7 +31,7 @@ A patch/overlay need not be a standalone, valid application. Check the final pro
 ### Include definitions
 
 | Field path | Shape and meaning |
-|---|---|
+| --- | --- |
 | `include[].path` | Compose file path or a list of files merged into the included application. A single path can use scalar short syntax directly as the list item. Verify target support and origin if using a remote source. |
 | `include[].project_directory` | Override the included application's path base (otherwise normally the included file's parent). |
 | `include[].env_file` | Path or ordered list of env files used as defaults for interpolation of the included application. The including project's environment can override those defaults. |
@@ -72,7 +72,7 @@ Unprofiled services are candidates for every ordinary invocation. Activate profi
 Compose substitutes `$VAR` and `${VAR}` in values. It does not interpolate arbitrary YAML keys. For fields that accept a `KEY=VALUE` list (for example labels or environment), use that syntax if the string playing the role of the key needs interpolation. YAML quoting is not a portable substitute for `$$` in a Compose value.
 
 | Expression | If `VAR` is unset | If `VAR` is set to an empty string |
-|---|---|---|
+| --- | --- | --- |
 | `${VAR}` | Warn and use an empty string unless the context sets a value | Empty string |
 | `${VAR:-fallback}` | `fallback` | `fallback` |
 | `${VAR-fallback}` | `fallback` | Empty string |

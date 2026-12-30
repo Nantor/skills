@@ -1,7 +1,18 @@
 ---
 name: css
-description: Design, implement, review, and debug CSS for modern responsive websites and components. Use for page structure, Grid, Flexbox, container queries, intrinsic sizing, overflow, spacing, typography, color, themes, design tokens, selectors, cascade, interaction states, motion, and browser compatibility. Also use when a UI needs visual polish or breaks at particular widths, including styles embedded in framework components.
-compatibility: Reading requires no runtime or network. Browser support lookups use MDN, through the optional MDN MCP server when it is connected or by fetching MDN pages otherwise.
+description: >-
+  Design, implement, review, and debug CSS for modern responsive websites and
+  components. Use for page structure, Grid, Flexbox, container queries,
+  intrinsic sizing, overflow, spacing, typography, color, themes, design tokens,
+  selectors, cascade, interaction states, motion, and browser compatibility.
+  Also use when a UI needs visual polish or breaks at particular widths,
+  including styles embedded in framework components.
+compatibility: >-
+  Reading requires no runtime or network. Browser support lookups use MDN,
+  through the optional MDN MCP server when it is connected or by fetching MDN
+  pages otherwise.
+metadata:
+  version: "1.0.0"
 ---
 
 # Modern CSS
@@ -15,7 +26,9 @@ Start with the content and the space available to it. Build the smallest set of 
 3. For a bug, reproduce it at a failing size. Inspect computed values and the winning declarations before adding rules. Trace sizing through ancestors and use the browser's Grid or Flexbox overlay. Fix the first incorrect constraint. Without a browser, trace the cascade and the sizing chain through the source and the built CSS, and report the fix as visually unverified.
 4. Choose the relevant guide below. Adapt its examples to the project.
 
-| Task | Guide |
+## Choose the reference
+
+| Task | Read |
 | --- | --- |
 | Page shells, box model, units, centering, Grid, Flexbox, subgrid, queries, overflow | [Layout patterns](references/layout.md) |
 | Architecture, specificity, framework component styles, tokens, variable fonts, color, gradients, themes, focus | [Styling and states](references/styling.md) |

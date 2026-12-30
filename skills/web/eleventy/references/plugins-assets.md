@@ -10,7 +10,7 @@
 | Accumulate small text fragments per page | Core v3 Bundle. `addBundle("css")` registers a paired shortcode; `getBundle` retrieves content, `getBundleFileUrl` gives a file URL for a hashed bundle. Use named buckets for ordering/grouping, and configured transforms for optional processing. Not an npm/ESM graph bundler, transpiler or built-in minifier. |
 | Process Sass or browser dependencies | Sass compiler via custom template extension, or an external command/bundler. Use Vite integration when you need its middleware/postbuild workflow. Don't introduce a bundler just to copy assets. |
 
-```nunjucks
+```njk
 {# After eleventyConfig.addBundle("css") #}
 {% css %}main { max-width: 65ch; }{% endcss %}
 <link rel="stylesheet" href="{% getBundleFileUrl 'css' %}">

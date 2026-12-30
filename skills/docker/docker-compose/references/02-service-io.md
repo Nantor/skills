@@ -3,7 +3,7 @@
 ## Network attachment and discovery
 
 | Field path | Shape and meaning |
-|---|---|
+| --- | --- |
 | `services.*.networks` | List of logical network names or mapping from names to per-attachment settings. With neither `networks` nor a special `network_mode`, Compose uses its `default` network. |
 | `services.*.networks.*.aliases` | Network-scoped alternate DNS names. A shared alias need not resolve deterministically to one service. |
 | `services.*.networks.*.use_service_name_alias` | Boolean, default true. Disable implicit service-name advertisement on this network only; explicit aliases still work. Requires Compose 5.7.0+. Not an isolation control. |
@@ -27,7 +27,7 @@
 ## Ports
 
 | Field path | Shape and meaning |
-|---|---|
+| --- | --- |
 | `services.*.expose` | List of container ports/ranges, optionally with protocol. Does not publish to the host or act as a firewall. A process must actually listen and peers must share a network. |
 | `services.*.ports` | List of short mappings or long objects for host publication. Short: `[HOST_IP:][HOST_PORT:]CONTAINER_PORT[/PROTOCOL]`; quote whole strings, and use brackets for a literal IPv6 host in short form. Use equal-sized ranges for explicit short-form range mappings. Omitting the host port can allocate one dynamically. |
 | `services.*.ports[].name` | Human-readable mapping name, where supported. |
@@ -55,7 +55,7 @@ From a peer on the same project network, use `http://web:80`. From the Docker ho
 ## Filesystems and mounts
 
 | Field path | Shape and meaning |
-|---|---|
+| --- | --- |
 | `services.*.volumes` | List of service mounts. Short syntax: `[SOURCE:]TARGET[:MODE]`. Named volume sources need a top-level declaration; bind sources are paths (use `./` or `../` for relative paths to distinguish them); omit source for an anonymous volume. Common modes: `ro`, `rw`, and backend-specific SELinux `z`/`Z`. |
 | `services.*.volumes[].type` | Long-form mount kind: `bind`, `volume`, `tmpfs`, plus version/platform-dependent `image`, `npipe` and `cluster`. Do not assume the target implements every schema enum. |
 | `services.*.volumes[].source` | Host path, volume name, image reference or other type-specific source. Omit for an anonymous volume or tmpfs. |
@@ -86,7 +86,7 @@ Relative builds and binds have different path rules from remote Docker daemon pa
 Declarations under top-level `configs` or `secrets` do not grant access. Grant only the named resources each service requires. See [top-level definitions](04-resources.md) for source options.
 
 | Field path | Shape and meaning |
-|---|---|
+| --- | --- |
 | `services.*.configs` | List of config names or long grants. Short syntax normally mounts `/<config-name>` for Linux or a backend-appropriate Windows path. |
 | `services.*.configs[].source` | Logical top-level config name. |
 | `services.*.configs[].target` | Name/path at which the config is presented in the container. |
@@ -105,7 +105,7 @@ Local Docker Compose may implement file-backed secrets/configs as bind mounts an
 ## Lifecycle hooks, providers and models
 
 | Field path | Shape and meaning |
-|---|---|
+| --- | --- |
 | `services.*.pre_start` | Sequence of ephemeral init containers that must finish before the service starts. Uses shared container fields, not workload fields. |
 | `services.*.post_start` | List of container commands to run after starting, where supported. Timing relative to the main process is not guaranteed; not a readiness mechanism. |
 | `services.*.post_start[].command` | Required command for the hook. Specify shell behavior explicitly if needed. |
@@ -134,9 +134,4 @@ Provider outputs can be exposed to dependents as prefixed environment variables 
 - Prefer setting both `endpoint_var` and `model_var` explicitly. Docker shows normalized key defaults with `_URL` and `_MODEL` suffixes in its model guide, while the general specification describes the plain normalized key for the model identifier. A supported model runner is also required.
 - Docker Compose ignores `uid`, `gid`, and `mode` for file-backed config/secret mounts. Docker documents these controls for environment-backed secrets; do not assume identical permission handling across sources or platforms.
 
-## Primary references
-
-- [Service-specific keys](https://docs.docker.com/reference/compose-file/services/)
-- [Shared container fields](https://docs.docker.com/reference/compose-file/container-spec/)
-- [Shared workload fields](https://docs.docker.com/reference/compose-file/workload-spec/)
-- [Docker Compose release notes](https://docs.docker.com/compose/releases/release-notes/)
+Sources: [Service-specific keys](https://docs.docker.com/reference/compose-file/services/), [Shared container fields](https://docs.docker.com/reference/compose-file/container-spec/), [Shared workload fields](https://docs.docker.com/reference/compose-file/workload-spec/), [Docker Compose release notes](https://docs.docker.com/compose/releases/release-notes/).

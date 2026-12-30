@@ -39,7 +39,7 @@ CommonJS equivalent: `module.exports = function (eleventyConfig) { /* ... */ };`
 
 Examples assume the existing npm script is `"build": "eleventy"`. Adapt for wrapper scripts and non-npm projects.
 
-```sh
+```bash
 npm run build -- --version
 npm run build
 npm run build -- --serve --port=8080
@@ -72,4 +72,4 @@ For loader-specific debugging, check `--help` from the pinned CLI before using `
 - Build on a supported pinned runtime in CI, install from the lockfile (`npm ci` for npm), run the repo build/test scripts, and publish **only** the configured output directory. For a subpath host, pair `pathPrefix` with the project's `url` filter or HTML Base strategy. Preview the built artifact at the intended mount point. Confirm 404s, redirects, MIME types and rewrites on the actual host. Cache `.cache` only where it is safe; never publish it or share authenticated data caches across trust boundaries.
 - `DEBUG=Eleventy*` (POSIX) or `$env:DEBUG='Eleventy*'` (PowerShell) enables v3 diagnostics. Use it locally, with redacted logs. Trace the active config, input glob, format, and output path. For zero files, check input/suffix/ignores, empty pagination, or a preprocessor returning `false`. For stale files, retry with a new output directory rather than deleting a path you haven't verified. For failures only in CI, compare case, runtime, lockfile, environment, build cwd, and remote data/cache availability.
 
-Official sources: [Getting started](https://www.11ty.dev/docs/), [CLI](https://www.11ty.dev/docs/usage/), [incremental builds](https://www.11ty.dev/docs/usage/incremental/), [config](https://www.11ty.dev/docs/config/), [config shapes](https://www.11ty.dev/docs/config-shapes/), [CJS and ESM](https://www.11ty.dev/docs/cjs-esm/), [ignore rules](https://www.11ty.dev/docs/ignores/), [watch and serve](https://www.11ty.dev/docs/watch-serve/), [dev server](https://www.11ty.dev/docs/dev-server/), [environment](https://www.11ty.dev/docs/environment-vars/), [deployment](https://www.11ty.dev/docs/deployment/), [v3.2.0 release](https://github.com/11ty/buildawesome/releases/tag/v3.2.0).
+Sources: [Getting started](https://www.11ty.dev/docs/), [CLI](https://www.11ty.dev/docs/usage/), [incremental builds](https://www.11ty.dev/docs/usage/incremental/), [config](https://www.11ty.dev/docs/config/), [config shapes](https://www.11ty.dev/docs/config-shapes/), [CJS and ESM](https://www.11ty.dev/docs/cjs-esm/), [ignore rules](https://www.11ty.dev/docs/ignores/), [watch and serve](https://www.11ty.dev/docs/watch-serve/), [dev server](https://www.11ty.dev/docs/dev-server/), [environment](https://www.11ty.dev/docs/environment-vars/), [deployment](https://www.11ty.dev/docs/deployment/), [v3.2.0 release](https://github.com/11ty/buildawesome/releases/tag/v3.2.0).

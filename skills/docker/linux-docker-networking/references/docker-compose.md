@@ -45,14 +45,4 @@ Expect `127.0.0.1:8080`, both services on the internal `back` network, no host m
 
 To remove only the demo's containers and project networks, run `docker compose -p net-skill-demo -f assets/compose.yaml down` after confirming the project name. The lab does not need volume deletion or global pruning.
 
-## Upstream references
-
-- [Networking in Compose](https://docs.docker.com/compose/how-tos/networking/)
-- [Docker networking overview](https://docs.docker.com/engine/network/)
-- [Port publishing and mapping](https://docs.docker.com/engine/network/port-publishing/)
-- [Packet filtering and firewalls](https://docs.docker.com/engine/network/packet-filtering-firewalls/)
-- [Docker with iptables](https://docs.docker.com/engine/network/firewall-iptables/)
-- [Docker with nftables](https://docs.docker.com/engine/network/firewall-nftables/)
-- [Docker daemon command reference](https://docs.docker.com/reference/cli/dockerd/)
-- [Rootless mode](https://docs.docker.com/engine/security/rootless/)
-- [Macvlan driver](https://docs.docker.com/engine/network/drivers/macvlan/)
+Sources: [Networking in Compose](https://docs.docker.com/compose/how-tos/networking/), [Docker networking overview](https://docs.docker.com/engine/network/), [Port publishing and mapping](https://docs.docker.com/engine/network/port-publishing/), [Packet filtering and firewalls](https://docs.docker.com/engine/network/packet-filtering-firewalls/), [Docker with iptables](https://docs.docker.com/engine/network/firewall-iptables/), [Docker with nftables](https://docs.docker.com/engine/network/firewall-nftables/), [Docker daemon command reference](https://docs.docker.com/reference/cli/dockerd/), [Rootless mode](https://docs.docker.com/engine/security/rootless/), [Macvlan driver](https://docs.docker.com/engine/network/drivers/macvlan/).

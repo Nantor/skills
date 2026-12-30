@@ -5,7 +5,7 @@ Use `jobs` for independently triggered finite tasks. To run work **before** a se
 Jobs share names with services: do not reuse a name across the two maps. They use [shared container fields](https://docs.docker.com/reference/compose-file/container-spec/) and [shared workload fields](https://docs.docker.com/reference/compose-file/workload-spec/), not the service-only fields. A job can extend another job and depend on services or other jobs. A service cannot depend on a job. Docker Engine does not evaluate `depends_on` when firing a scheduled job.
 
 | Key under `jobs.<name>` | Shape and behavior in Docker's implementation |
-|---|---|
+| --- | --- |
 | `triggers` | Required mapping with `manual` or `schedule`. |
 | `triggers.manual` | Boolean. `true` for manual-only. For a scheduled job, omit it to allow manual runs or set `false` to forbid them. Explicit `true` with a schedule is rejected. |
 | `triggers.schedule` | List containing a quoted cron string or a long-form entry. Docker supports one entry per job, checked at registration. |

@@ -5,7 +5,7 @@ Use this chapter for the whole-project shape. The field tables in this bundle ar
 ## Top-level fields
 
 | Field path | Shape and meaning |
-|---|---|
+| --- | --- |
 | `version` | Obsolete informational version string in modern Compose. Does not select an old schema or disable new validation rules. Omit in new files. |
 | `name` | Optional project name. Used when no higher priority project-name override exists; Compose exposes the selected project name for interpolation as `COMPOSE_PROJECT_NAME`. |
 | `include` | List of separate Compose applications to incorporate. Each entry is a file path or a mapping. See [composition](05-composition.md). |

@@ -63,11 +63,11 @@ Use typed commands (`container inspect`, `image inspect`) and explicit arguments
 - Verify using the same context/project, ideally by exact resource name or ID. Check status and, where appropriate, bounded logs, image digest, health/readiness, or an authorized smoke test from the right host or network. A running container is not proof that the app is ready.
 - Report **target**, **observations**, **actions run or proposed**, **verification result**, and **what remains**. Separate evidence from hypotheses and say if nothing changed. Include recovery guidance when a change is disruptive; note when recovery cannot restore deleted data or undo an app migration. For command-only answers, give shell-specific commands and the expected result or stop condition.
 
-## Reference routing
+## Choose the reference
 
 Read only the relevant file(s) for the task. Check local `--help` for version-dependent flags before relying on them.
 
-| Need | Read |
+| Task | Read |
 | --- | --- |
 | Contexts, core commands, lifecycle, logs, structured output, disk cleanup | [Engine and containers](references/engine.md) |
 | Port mapping, service DNS, volumes, bind mounts, backups | [Networking and storage](references/network-storage.md) |

@@ -197,4 +197,4 @@ The threshold budgets 12rem for the image, 1rem for the gap, and 21rem for copy.
 | Sticky header does not stick | Check its inset, nearest scrolling ancestor, available travel, and grid or flex stretching. |
 | Overlay trapped behind another region | Trace ancestor stacking contexts, transforms, containment, and clipping before raising `z-index`. |
 
-MDN: [Flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout) · [Grid](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout) · [Subgrid](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid) · [Container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@container)
+Sources: [Flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout), [Grid](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout), [Subgrid](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid), [Container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@container).

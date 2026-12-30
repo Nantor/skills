@@ -5,7 +5,7 @@ Paths begin with `services.*`, where `*` is the service name. [I/O and integrati
 ## Images, processes and identity
 
 | Field path | Shape and meaning |
-|---|---|
+| --- | --- |
 | `services.*.image` | OCI/Docker image reference, e.g. `redis:7-alpine` or `registry.example.com/team/app@sha256:…`. A digest is immutable; a tag can move. An image may be built rather than named explicitly. |
 | `services.*.build` | Build context string or mapping. See chapter 03. |
 | `services.*.pull_policy` | Common values: `always`, `never`, `missing` (also `if_not_present`), `build`; refresh policies include `daily`, `weekly`, and `every_<duration>` on supporting Compose versions. `missing` can still refresh the `latest` tag. When `image` and `build` coexist, the policy governs pull/build choice. |
@@ -43,7 +43,7 @@ services:
 ## Dependencies, profiles and health
 
 | Field path | Shape and meaning |
-|---|---|
+| --- | --- |
 | `services.*.depends_on` | Service-name list or keyed mapping. Short form is ordered startup/shutdown, not readiness. |
 | `services.*.depends_on.*.condition` | `service_started`, `service_healthy` or `service_completed_successfully`; use a useful health check or one-shot exit status for the latter two. |
 | `services.*.depends_on.*.restart` | Restart a dependent after a Compose-controlled update/restart of the dependency; not the container engine's automatic restart policy. |
@@ -66,7 +66,7 @@ Other namespace or service references, such as `network_mode: service:…`, can 
 ## Environment, labels and logging
 
 | Field path | Shape and meaning |
-|---|---|
+| --- | --- |
 | `services.*.environment` | Mapping (`KEY: value`) or list (`KEY=value`). Bare `KEY` (or a null mapping entry) asks Compose to resolve it; if unresolved, it is unset. `KEY: ""` is explicitly empty. Overrides service `env_file` for the same name, even for intentional empty/unset entries. Quote boolean-looking values. |
 | `services.*.env_file` | File path or ordered list of paths/objects. Injects container environment values, not a new project interpolation source. Later entries override earlier ones. |
 | `services.*.env_file[].path` | Required file path in the object form. |
@@ -84,7 +84,7 @@ See [composition and environment](05-composition.md) for the two different prece
 ## CPU, memory, I/O and process limits
 
 | Field path | Shape and meaning |
-|---|---|
+| --- | --- |
 | `services.*.cpu_count` | Number of usable CPUs, platform-dependent. |
 | `services.*.cpu_percent` | Usable CPU percentage, platform-dependent. |
 | `services.*.cpu_shares` | Relative CPU scheduling weight; not a hard cap. |
@@ -126,7 +126,7 @@ See [composition and environment](05-composition.md) for the two different prece
 ## Isolation, permissions and devices
 
 | Field path | Shape and meaning |
-|---|---|
+| --- | --- |
 | `services.*.umask` | Initial file creation mask; Compose 5.7.0+ with supporting Engine. Use an explicit octal integer such as `0o027`; omitted/null leaves runtime behavior unchanged. |
 | `services.*.read_only` | Make the container root filesystem read-only; individual mounts can still be writable. |
 | `services.*.cap_add` | Add OS capabilities; prefer narrowly scoped additions. |
@@ -157,9 +157,4 @@ See [composition and environment](05-composition.md) for the two different prece
 | `services.*.credential_spec.registry` | Windows registry-backed spec. |
 | `services.*.credential_spec.config` | Reference to a top-level config for the credential spec. |
 
-## Primary references
-
-- [Service-specific keys](https://docs.docker.com/reference/compose-file/services/)
-- [Shared container fields](https://docs.docker.com/reference/compose-file/container-spec/)
-- [Shared workload fields](https://docs.docker.com/reference/compose-file/workload-spec/)
-- [Docker Compose release notes](https://docs.docker.com/compose/releases/release-notes/)
+Sources: [Service-specific keys](https://docs.docker.com/reference/compose-file/services/), [Shared container fields](https://docs.docker.com/reference/compose-file/container-spec/), [Shared workload fields](https://docs.docker.com/reference/compose-file/workload-spec/), [Docker Compose release notes](https://docs.docker.com/compose/releases/release-notes/).

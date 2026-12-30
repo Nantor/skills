@@ -72,7 +72,7 @@ Header: X-Moz-1st-Party-Data-Opt-Out: 1
 
 OpenCode, for all projects:
 
-```sh
+```bash
 opencode mcp add mdn --global --url https://mcp.mdn.mozilla.net/ --header 'X-Moz-1st-Party-Data-Opt-Out=1'
 ```
 

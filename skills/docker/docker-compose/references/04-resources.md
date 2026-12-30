@@ -5,7 +5,7 @@ Compose logical resource keys are how services refer to resources. The `name:` p
 ## Networks
 
 | Field path | Shape and meaning |
-|---|---|
+| --- | --- |
 | `networks.*.name` | Explicit platform network name, not scoped by the project. |
 | `networks.*.driver` | Network driver, e.g. `bridge` on a single Docker host or `overlay` with supporting Swarm setup. Unavailable drivers fail on the target. |
 | `networks.*.driver_opts` | Driver-specific key/value options; verify allowed keys/values and host scope. |
@@ -30,7 +30,7 @@ To customize the implicit network, declare `networks: {default: …}`. For a sha
 ## Volumes
 
 | Field path | Shape and meaning |
-|---|---|
+| --- | --- |
 | `volumes.*.name` | Explicit platform volume name. Useful for fixed/shared identity; risk of unintended cross-project sharing. |
 | `volumes.*.driver` | Named platform volume driver (`local` is a common default). |
 | `volumes.*.driver_opts` | Driver-specific key/value options. Some options make nominal volumes depend on host paths or storage servers. |
@@ -43,7 +43,7 @@ An empty logical declaration (e.g. `volumes: {db-data: {}}`) lets Compose choose
 ## Configs and secrets
 
 | Field path | Shape and meaning |
-|---|---|
+| --- | --- |
 | `configs.*.name` | Explicit platform config identity. |
 | `configs.*.file` | Load config payload from a file. |
 | `configs.*.environment` | Read payload from a named environment variable where supported, not from an arbitrary inline component. |
@@ -67,11 +67,11 @@ Choose a single source for each resource. Example: `secrets: {db-password: {file
 ## Models
 
 | Field path | Shape and meaning |
-|---|---|
+| --- | --- |
 | `models.*.model` | Model artifact/reference to run through a supported provider such as Docker Model Runner. The artifact naming syntax, availability and lifecycle are backend-specific. |
 | `models.*.context_size` | Optional model context-window setting; supported ranges and units depend on the model runtime. |
 | `models.*.runtime_flags` | Optional list of model-runtime arguments. Validate against the runner and model; not Compose CLI flags. |
 
 A model definition is not a normal container definition. Attach it in `services.<name>.models` with a list entry or mapping, optionally overriding endpoint/model-ID environment variable names with `endpoint_var`/`model_var`. Confirm artifact availability, runtime configuration and resource requirements independently of YAML validation.
 
-Primary references: [Networks](https://docs.docker.com/reference/compose-file/networks/), [Volumes](https://docs.docker.com/reference/compose-file/volumes/), [Configs](https://docs.docker.com/reference/compose-file/configs/), [Secrets](https://docs.docker.com/reference/compose-file/secrets/), [Models](https://docs.docker.com/reference/compose-file/models/).
+Sources: [Networks](https://docs.docker.com/reference/compose-file/networks/), [Volumes](https://docs.docker.com/reference/compose-file/volumes/), [Configs](https://docs.docker.com/reference/compose-file/configs/), [Secrets](https://docs.docker.com/reference/compose-file/secrets/), [Models](https://docs.docker.com/reference/compose-file/models/).

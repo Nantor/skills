@@ -6,7 +6,7 @@ Run the project's tests first. A standalone Nunjucks environment diagnoses stock
 
 From the project or workspace package with Nunjucks installed, set `SKILL` to the directory containing this skill's `SKILL.md`, wherever it is installed:
 
-```sh
+```bash
 SKILL=.agents/skills/nunjucks  # or .claude/skills/nunjucks, .opencode/skills/nunjucks, ~/.claude/skills/nunjucks, ...
 node "$SKILL/scripts/verify.cjs"
 node "$SKILL/scripts/verify.cjs" --inventory

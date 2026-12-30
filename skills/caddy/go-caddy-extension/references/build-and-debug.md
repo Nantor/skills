@@ -6,7 +6,7 @@ Use the repository's build/CI commands first. These commands are for a POSIX she
 
 For a new standalone example, put the Go files at the module root. Set `CADDY_VERSION` to the exact v2 tag you intend to test and choose the Go version required by that Caddy release and the project. Initialize once, using the real module path for a published plugin or the reserved example path below for a local demo. `go get` and `go mod tidy` update module metadata; do not rerun them just to verify an existing project.
 
-```sh
+```bash
 : "${CADDY_VERSION:?Set CADDY_VERSION to the target Caddy v2 tag}"
 go mod init example.com/caddy-demo-label
 go get "github.com/caddyserver/caddy/v2@$CADDY_VERSION"
@@ -15,7 +15,7 @@ go mod tidy
 
 Use the repository-approved `xcaddy` version. From the plugin module root, when the plugin package is also at the root:
 
-```sh
+```bash
 : "${CADDY_VERSION:?Set CADDY_VERSION to the target Caddy v2 tag}"
 GO_MODULE=$(go list -f '{{.Module.Path}}' .) || exit 1
 mkdir -p ./bin
@@ -26,7 +26,7 @@ In a workspace, run from the intended module root and verify that `GO_MODULE` ma
 
 ## Check compilation, registration, and configuration
 
-```sh
+```bash
 go test ./...
 go vet ./...
 go test -race ./...   # When relevant and supported by the toolchain/platform.
@@ -44,13 +44,13 @@ Confirm the exact module ID appears (for the example: `http.handlers.demo_label`
 
 For the [example Caddyfile](http-middleware.md), make sure port 8080 is available and start the custom binary in the foreground:
 
-```sh
+```bash
 ./bin/caddy run --config ./Caddyfile --adapter caddyfile
 ```
 
 In a separate terminal:
 
-```sh
+```bash
 curl --fail --silent --show-error --include http://127.0.0.1:8080/demo
 curl --fail --silent --show-error --include http://127.0.0.1:8080/other
 ```
@@ -69,9 +69,4 @@ Expect HTTP 200 and body `OK` for both. Expect `X-Demo-Label: docs` for `/demo` 
 | Validation passes but behavior is wrong | Check the actual routes and matchers, handler order, downstream errors, or a prior terminal response. Reproduce with the project's local integration fixture. |
 | Only parallel requests or reloads fail | Run race-enabled tests with concurrent requests and independently provisioned instances. Check shared state, goroutine exit, and resource ownership. |
 
-## Upstream documentation
-
-- [xcaddy usage](https://github.com/caddyserver/xcaddy)
-- [Caddy command line](https://caddyserver.com/docs/command-line)
-- [Go modules reference](https://go.dev/ref/mod)
-- [Go race detector](https://go.dev/doc/articles/race_detector)
+Sources: [xcaddy usage](https://github.com/caddyserver/xcaddy), [Caddy command line](https://caddyserver.com/docs/command-line), [Go modules reference](https://go.dev/ref/mod), [Go race detector](https://go.dev/doc/articles/race_detector).

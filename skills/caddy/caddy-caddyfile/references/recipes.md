@@ -19,7 +19,7 @@ The files under `assets/` are separate examples, **not** one config to import wh
 
 For a single trusted example, from the skill folder:
 
-```sh
+```bash
 caddy fmt --diff assets/03-spa-and-api.caddyfile
 caddy adapt --config assets/03-spa-and-api.caddyfile --adapter caddyfile --pretty
 caddy validate --config assets/03-spa-and-api.caddyfile --adapter caddyfile

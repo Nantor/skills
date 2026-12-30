@@ -202,10 +202,4 @@ func TestDemoLabelConfig(t *testing.T) {
 
 The parser test uses a **single directive segment with no matcher**. Check matching and ordering through the Caddyfile adapter or a real local Caddy instance. For JSON parity, decode the handler object through Caddy using the correct route wrapper, and validate both a good value and a missing or invalid label.
 
-## Upstream documentation
-
-- [Extending Caddy](https://caddyserver.com/docs/extending-caddy)
-- [Caddyfile support](https://caddyserver.com/docs/extending-caddy/caddyfile)
-- [Placeholder support](https://caddyserver.com/docs/extending-caddy/placeholders)
-- [`httpcaddyfile` Go API](https://pkg.go.dev/github.com/caddyserver/caddy/v2/caddyconfig/httpcaddyfile)
-- [`net/http/httptest`](https://pkg.go.dev/net/http/httptest)
+Sources: [Extending Caddy](https://caddyserver.com/docs/extending-caddy), [Caddyfile support](https://caddyserver.com/docs/extending-caddy/caddyfile), [Placeholder support](https://caddyserver.com/docs/extending-caddy/placeholders), [`httpcaddyfile` Go API](https://pkg.go.dev/github.com/caddyserver/caddy/v2/caddyconfig/httpcaddyfile), [`net/http/httptest`](https://pkg.go.dev/net/http/httptest).

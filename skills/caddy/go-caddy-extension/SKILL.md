@@ -1,14 +1,15 @@
 ---
 name: go-caddy-extension
 description: >-
-  Writes, reviews, and debugs idiomatic Go, with a focus on Caddy v2 extensions.
+  Write, review, and debug idiomatic Go, with a focus on Caddy v2 extensions.
   Use for Caddy plugins, HTTP middleware and matchers, module registration and
-  lifecycle, native JSON configuration, custom Caddyfile directives and ordering,
-  xcaddy builds, and Go tests for these components.
+  lifecycle, native JSON configuration, custom Caddyfile directives and
+  ordering, xcaddy builds, and Go tests for these components.
 compatibility: >-
   Work against the repository's Go toolchain and Caddy v2 version. Go is needed
   for compilation and tests; xcaddy or the repository's build system is needed
-  for a custom Caddy binary. Uncached dependencies require approved network access.
+  for a custom Caddy binary. Uncached dependencies require approved network
+  access.
 metadata:
   version: "1.0.0"
 ---
@@ -44,10 +45,12 @@ Build the smallest change that meets the behavior contract. Prefer native Caddy 
 - Cover behavior, invalid config, and real wiring separately. For Caddyfile support, check adapted JSON, then validate with the custom binary. For a handler, add a local HTTP smoke test for matching and non-matching routes. For stateful extensions, test cancellation, cleanup after failed setup, and overlapping instances or reloads. Do not run checks against shared or production services by default.
 - For implementation, report the change, relevant config and build commands, and exactly which checks passed, failed, or were not run. For a review, prioritize concrete defects with file/line, impact, and a suggested fix. Never claim a command succeeded without running it.
 
-## Load only the reference you need
+## Choose the reference
 
-- [HTTP middleware and Caddyfile patterns](references/http-middleware.md): use when selecting a Caddy extension point, designing lifecycle behavior, or writing and testing an HTTP handler.
-- [Build, validate, and troubleshoot](references/build-and-debug.md): use for `xcaddy`, module registration failures, version drift, configuration validation, or local integration tests.
+| Task | Read |
+| --- | --- |
+| Select a Caddy extension point, design lifecycle behavior, or write and test an HTTP handler | [HTTP middleware and Caddyfile patterns](references/http-middleware.md) |
+| `xcaddy`, module registration failures, version drift, configuration validation, or local integration tests | [Build, validate, and troubleshoot](references/build-and-debug.md) |
 
 ## Example decisions
 

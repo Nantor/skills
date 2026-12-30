@@ -23,4 +23,4 @@ Confirm the context and workload first. Use the least invasive test that separat
 3. Report the best-supported cause and the next discriminating check. For example: “Exit 137 and OOMKilled=true point to memory pressure in this exit; check the configured limit and workload metrics before increasing it.” Do not claim which line or setting caused a problem without evidence.
 4. Propose the smallest fix, capture rollback inputs if changes are requested, and recheck app readiness after any authorized action. If the sandbox cannot reach the daemon, provide the exact commands and ask for sanitized outputs instead.
 
-**Companion guides:** [Engine and containers](engine.md) · [Networking and storage](network-storage.md) · [Compose](compose.md) · [Build and registry](build-registry.md).
+Companion guides: [Engine and containers](engine.md), [Networking and storage](network-storage.md), [Compose](compose.md), [Build and registry](build-registry.md).

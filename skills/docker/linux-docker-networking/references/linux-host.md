@@ -43,10 +43,4 @@ Use the subset that fits the question. `ss -p` output for other users' sockets m
 
 Use [the Netplan template](../assets/netplan-static.yaml) only after replacing sample values and checking the merged configuration. Before an approved change, save the exact source files/profile identifiers, runtime routes and address state, and the management route. Validate supported syntax and test in a representative VM if possible. For remote changes, ensure independent console access; verify a fresh management connection and critical dependencies before retaining the configuration. On failure, use the console to restore the previous source files/profile, remove only newly introduced changes from this plan, reapply through the established owner, then verify runtime and persistent state. Do not reboot merely to test a change on production; schedule a separate persistence check if reboot is needed.
 
-## Upstream references
-
-- [Ubuntu Server: configuring networks](https://documentation.ubuntu.com/server/explanation/networking/configuring-networks/)
-- [Netplan YAML configuration](https://netplan.readthedocs.io/en/stable/netplan-yaml/)
-- [Netplan try](https://netplan.readthedocs.io/en/stable/netplan-try/)
-- [NetworkManager nmcli manual](https://networkmanager.dev/docs/api/latest/nmcli.html)
-- [systemd.network manual](https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html)
+Sources: [Ubuntu Server: configuring networks](https://documentation.ubuntu.com/server/explanation/networking/configuring-networks/), [Netplan YAML configuration](https://netplan.readthedocs.io/en/stable/netplan-yaml/), [Netplan try](https://netplan.readthedocs.io/en/stable/netplan-try/), [NetworkManager nmcli manual](https://networkmanager.dev/docs/api/latest/nmcli.html), [systemd.network manual](https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html).

@@ -1,7 +1,17 @@
 ---
 name: docker-compose
-description: Create, explain, review, debug, and migrate Docker Compose files. Use for compose.yaml or docker-compose.yml, service and job keys, networks, volumes, configs, secrets, models, build/deploy/develop, overrides, include/extends, profiles, interpolation, environment precedence, and docker compose config errors. Do not use for general Docker CLI usage outside Compose (see docker-cli) or host-level Linux networking, firewall, and routing troubleshooting (see linux-docker-networking).
-compatibility: Works offline with bundled guides. Exact upstream lookup needs network access or a local reference snapshot; Compose CLI validation needs the target Docker Compose CLI.
+description: >-
+  Create, explain, review, debug, and migrate Docker Compose files. Use for
+  compose.yaml or docker-compose.yml, service and job keys, networks, volumes,
+  configs, secrets, models, build/deploy/develop, overrides, include/extends,
+  profiles, interpolation, environment precedence, and docker compose config
+  errors. Do not use for general Docker CLI usage outside Compose (see
+  docker-cli) or host-level Linux networking, firewall, and routing
+  troubleshooting (see linux-docker-networking).
+compatibility: >-
+  Works offline with bundled guides. Exact upstream lookup needs network access
+  or a local reference snapshot; Compose CLI validation needs the target Docker
+  Compose CLI.
 metadata:
   version: "1.0.0"
 ---
@@ -14,10 +24,10 @@ Work on the YAML inputs and effective application model for `docker compose`. A 
 
 This skill contains an offline field guide and a [complete upstream reference map](references/07-sources.md). For an exact or obscure field, check the pinned Compose Specification and JSON Schema; for Docker-specific behavior, check Docker Docs and the release notes for the target CLI, then verify locally where safe. The guide is not a verbatim mirror. Do not infer support from `version:` or equate schema acceptance, CLI acceptance, and runtime enforcement.
 
-## Choose what to read
+## Choose the reference
 
-| Question | Open |
-|---|---|
+| Task | Read |
+| --- | --- |
 | Top-level keys, project names, YAML, naming and resource references | [Application model](references/00-model.md) |
 | Service keys, image/command, dependency order, runtime limits and settings | [Service reference](references/01-services.md) |
 | Port/mount syntax, service networking, secrets/config grants, hooks, provider and model bindings | [Service I/O and integrations](references/02-service-io.md) |

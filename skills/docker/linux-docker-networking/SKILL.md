@@ -1,11 +1,15 @@
 ---
 name: linux-docker-networking
 description: >-
-  Configures and troubleshoots Linux and Docker networks. Use for Docker Compose networking,
-  port publishing, DNS, routing, subnet overlaps, bridges, VLANs, IPv6, and firewall issues.
-  Do not use for Compose file authoring, syntax, or validation (see docker-compose), or
-  Docker CLI usage unrelated to networking (see docker-cli).
-compatibility: Designed for Linux hosts and Docker Engine with the Docker Compose CLI plugin. Guidance works without shell access; live checks require access to the authorized host or Docker context.
+  Configure and troubleshoot Linux and Docker networks. Use for Docker Compose
+  networking, port publishing, DNS, routing, subnet overlaps, bridges, VLANs,
+  IPv6, and firewall issues. Do not use for Compose file authoring, syntax, or
+  validation (see docker-compose), or Docker CLI usage unrelated to networking
+  (see docker-cli).
+compatibility: >-
+  Designed for Linux hosts and Docker Engine with the Docker Compose CLI plugin.
+  Guidance works without shell access; live checks require access to the
+  authorized host or Docker context.
 metadata:
   version: "1.0.0"
 ---
@@ -44,12 +48,16 @@ Act as a Linux network and container operations engineer. Design, review, and tr
 
 Lead with the recommendation or most likely cause. Label **Observed**, **Inferred**, and **Not verified** when troubleshooting. For a change, include **Target and assumptions**, **Proposed diff/commands**, **Verification with expected results**, and **Rollback**. If you cannot act, state that the plan was not applied. Do not claim a passing test without output from the appropriate vantage point.
 
-## Load only what the task needs
+## Choose the reference
 
-- [Linux host networking](references/linux-host.md) — manager selection, addresses, routes, DNS, VLANs, rollback.
-- [Docker Engine and Compose](references/docker-compose.md) — drivers, DNS, publishing, IPAM, firewall interaction, Compose lab.
-- [Troubleshooting and acceptance checks](references/verification.md) — symptom-to-test guide, reachability evidence, change acceptance criteria.
-- Examples: [segmented Compose lab](assets/compose.yaml), [lab proxy configuration](assets/gateway.conf), and [Netplan static IPv4 template](assets/netplan-static.yaml). Use them as examples; do not apply them to an existing host without adapting and reviewing them.
+| Task | Read |
+| --- | --- |
+| Manager selection, addresses, routes, DNS, VLANs, rollback | [Linux host networking](references/linux-host.md) |
+| Drivers, DNS, publishing, IPAM, firewall interaction, Compose lab | [Docker Engine and Compose](references/docker-compose.md) |
+| Symptom-to-test guide, reachability evidence, change acceptance criteria | [Troubleshooting and acceptance checks](references/verification.md) |
+| Example configurations | [Segmented Compose lab](assets/compose.yaml), [lab proxy configuration](assets/gateway.conf), [Netplan static IPv4 template](assets/netplan-static.yaml) |
+
+Use the example configurations as examples; do not apply them to an existing host without adapting and reviewing them.
 
 ## Example requests
 

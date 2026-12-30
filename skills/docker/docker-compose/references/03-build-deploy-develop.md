@@ -7,7 +7,7 @@ These are service subsections, not top-level keys. A Compose implementation can 
 A `build: ./dir` string selects the build context; the default Dockerfile is `Dockerfile` in that context. A context can also be a supported Git/remote context. Use paths relative to the project for portability, and verify a remote context's trust and pinning before building. In long syntax, `dockerfile` is relative to the build context when it is not absolute. For local contexts, `.dockerignore` controls what is sent. If `build` and `image` coexist, `image` gives the image name and `pull_policy` governs pull vs build; when a policy is absent, Compose can try pulling the named image and build if unavailable. Do not assume `image` means “always build.”
 
 | Field path | Shape and meaning |
-|---|---|
+| --- | --- |
 | `services.*.build.context` | Path or supported remote context. Default context is typically `.` when the object omits it. |
 | `services.*.build.dockerfile` | Alternative Dockerfile path. Mutually exclusive with `dockerfile_inline`. |
 | `services.*.build.dockerfile_inline` | Inline Dockerfile text (YAML block scalar is useful). Mutually exclusive with `dockerfile`. |
@@ -45,7 +45,7 @@ Important distinctions: build secrets are not automatically runtime secrets; arg
 ## Deploy
 
 | Field path | Shape and meaning |
-|---|---|
+| --- | --- |
 | `services.*.deploy` | Desired deployment policy mapping. Determine which fields the target actually applies; passing `config` is not evidence of orchestration support. |
 | `services.*.deploy.mode` | `replicated`, `global`, `replicated-job` or `global-job` when the orchestrator supports the chosen scheduling mode. |
 | `services.*.deploy.replicas` | Replica count where applicable. Use non-negative count as allowed by the backend; keep it consistent with `scale`. |
@@ -97,7 +97,7 @@ Important distinctions: build secrets are not automatically runtime secrets; arg
 ## Develop/watch
 
 | Field path | Shape and meaning |
-|---|---|
+| --- | --- |
 | `services.*.develop` | Development configuration. It does not make an ordinary `up` session automatically watch files; use `docker compose watch` or `up --watch` where supported. |
 | `services.*.develop.watch` | Ordered rule definitions for watching local project paths. |
 | `services.*.develop.watch[].action` | `sync` (copy), `rebuild` (rebuild and recreate), `restart`, `sync+restart`, or `sync+exec`; action support is version-specific. |

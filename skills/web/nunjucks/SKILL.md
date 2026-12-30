@@ -1,13 +1,23 @@
 ---
 name: nunjucks
-description: Write, review, migrate, debug, and test Nunjucks (.njk/.nunjucks) templates and JavaScript integrations. Use for Nunjucks syntax, layouts, blocks, macros, inheritance, escaping, built-in filters and tests, async rendering, custom loaders and extensions, and precompiled or Eleventy-hosted templates.
+description: >-
+  Write, review, migrate, debug, and test Nunjucks (.njk/.nunjucks) templates
+  and JavaScript integrations. Use for Nunjucks syntax, layouts, blocks, macros,
+  inheritance, escaping, built-in filters and tests, async rendering, custom
+  loaders and extensions, and precompiled or Eleventy-hosted templates.
+compatibility: >-
+  Reading requires no runtime or network. The verification probe and example
+  renderer require Node.js and a Nunjucks package installed in the project. The
+  reference targets stock Nunjucks 3.2.x.
+metadata:
+  version: "1.0.0"
 ---
 
 # Nunjucks
 
 Use this skill for Nunjucks, not as a reference for Jinja2, Twig, Liquid, or EJS. The reference targets **stock Nunjucks 3.2.x**. A project's pinned release, host registrations, loader, and render configuration determine what actually runs.
 
-## Choose the relevant reference
+## Choose the reference
 
 | Task | Read |
 | --- | --- |

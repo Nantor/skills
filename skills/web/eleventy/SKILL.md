@@ -1,7 +1,16 @@
 ---
 name: eleventy
-description: Build, debug, extend, or migrate Eleventy (11ty, @11ty/eleventy, Build Awesome) static sites. Use for Eleventy config, Markdown/Liquid/Nunjucks/JavaScript/WebC templates, layouts, the Data Cascade, collections, pagination, permalinks, assets, plugins, i18n, build failures, or deploy paths. Do not use for standalone template-engine tasks in unrelated frameworks.
-compatibility: Claude Code and OpenCode. Reading requires no runtime or network. Building requires the project's supported Node.js version and installed dependencies. Examples target stable Eleventy v3.2.0.
+description: >-
+  Build, debug, extend, or migrate Eleventy (11ty, @11ty/eleventy, Build
+  Awesome) static sites. Use for Eleventy config,
+  Markdown/Liquid/Nunjucks/JavaScript/WebC templates, layouts, the Data Cascade,
+  collections, pagination, permalinks, assets, plugins, i18n, build failures, or
+  deploy paths. Do not use for standalone template-engine tasks in unrelated
+  frameworks.
+compatibility: >-
+  Claude Code and OpenCode. Reading requires no runtime or network. Building
+  requires the project's supported Node.js version and installed dependencies.
+  Examples target stable Eleventy v3.2.0.
 metadata:
   version: "1.0.0"
   eleventy-baseline: "3.2.0"
@@ -20,7 +29,7 @@ Eleventy is a static site generator, not a templating language. A project can us
 
 ## Choose the reference
 
-| Task or symptom | Read |
+| Task | Read |
 | --- | --- |
 | Install, choose a config/module shape, build/watch/serve, troubleshoot discovery, or configure CI/deployment | [Project, CLI and build](references/project-build.md) |
 | Choose or debug a template engine, includes, layouts, macros, Markdown preprocessing, or JS templates | [Templates and layouts](references/templates.md) |

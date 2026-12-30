@@ -39,7 +39,7 @@ The `-` delimiter trim markers can remove surrounding whitespace; avoid changing
 
 ### Minimal Nunjucks layout
 
-```nunjucks
+```njk
 <!doctype html>
 <html lang="en">
 <head>
@@ -63,4 +63,4 @@ export function render() {
 
 A `render(data)` receives the merged cascade; `async render(data)` can await an async helper. A class can supply `data()` or a data getter and `render(data)`. An exported constant string or Buffer is useful for literal output; it won't be called with page data. JS interpolation doesn't escape output by itself; JSON endpoints should use `JSON.stringify` rather than HTML escaping.
 
-Official sources: [languages](https://www.11ty.dev/docs/languages/), [HTML](https://www.11ty.dev/docs/languages/html/), [Markdown](https://www.11ty.dev/docs/languages/markdown/), [Liquid](https://www.11ty.dev/docs/languages/liquid/), [Nunjucks](https://www.11ty.dev/docs/languages/nunjucks/), [JavaScript](https://www.11ty.dev/docs/languages/javascript/), [engine overrides](https://www.11ty.dev/docs/template-overrides/), [layouts](https://www.11ty.dev/docs/layouts/), [layout chaining](https://www.11ty.dev/docs/layout-chaining/), [custom languages](https://www.11ty.dev/docs/languages/custom/).
+Sources: [languages](https://www.11ty.dev/docs/languages/), [HTML](https://www.11ty.dev/docs/languages/html/), [Markdown](https://www.11ty.dev/docs/languages/markdown/), [Liquid](https://www.11ty.dev/docs/languages/liquid/), [Nunjucks](https://www.11ty.dev/docs/languages/nunjucks/), [JavaScript](https://www.11ty.dev/docs/languages/javascript/), [engine overrides](https://www.11ty.dev/docs/template-overrides/), [layouts](https://www.11ty.dev/docs/layouts/), [layout chaining](https://www.11ty.dev/docs/layout-chaining/), [custom languages](https://www.11ty.dev/docs/languages/custom/).
